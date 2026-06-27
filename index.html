@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chhattisgarh IT Investment Trends (2010–2023) | Economic Dashboard</title>
+    <meta name="description" content="Interactive dashboard visualising Information Technology and ESDM investment trends, software exports, infrastructure growth, and policy trajectory in Chhattisgarh from 2010 to 2023. Sourced from MeitY, STPI, RBI, IBEF, and CSIDC.">
+    <meta name="author" content="Antigravity Intelligence Platform">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Glow Blobs -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="header-main">
+                <div class="brand-title">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h1>Chhattisgarh IT Investment Intelligence</h1>
+                        <p class="subtitle">Visualizing Capital Flow, Infrastructure, Software Exports & Policy Impact (2010–2023)</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggleBtn" class="btn btn-secondary" title="Toggle Light/Dark Theme">
+                        <i class="fa-solid fa-moon"></i> <span class="btn-text">Theme</span>
+                    </button>
+                    <button id="exportDataBtn" class="btn btn-primary" title="Export Current Dataset to CSV">
+                        <i class="fa-solid fa-file-export"></i> <span>Export Data</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Global Filter Bar -->
+            <div class="filter-bar card">
+                <div class="filter-group">
+                    <label for="yearRangeSelect"><i class="fa-solid fa-calendar-days"></i> Time Span:</label>
+                    <select id="yearRangeSelect" class="filter-control">
+                        <option value="all">Full Timeline (2010 – 2023)</option>
+                        <option value="2010-2014">Foundational Phase (2010 – 2014)</option>
+                        <option value="2015-2019">Policy Acceleration (2015 – 2019)</option>
+                        <option value="2020-2023">Next-Gen Tech Hub (2020 – 2023)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sectorFilter"><i class="fa-solid fa-microchip"></i> Sector Focus:</label>
+                    <select id="sectorFilter" class="filter-control">
+                        <option value="all">All Sectors</option>
+                        <option value="Software & ITeS">Software & ITeS Services</option>
+                        <option value="ESDM Hardware">ESDM & Electronics Mfg</option>
+                        <option value="Data Center & Cloud">Data Centers & Cloud Infra</option>
+                        <option value="E-Governance Infra">E-Governance Infrastructure</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="regionFilter"><i class="fa-solid fa-location-dot"></i> Hub / Zone:</label>
+                    <select id="regionFilter" class="filter-control">
+                        <option value="all">All Regional Clusters</option>
+                        <option value="Nava Raipur">Nava Raipur (Atal Nagar) EMC</option>
+                        <option value="Bhilai-Durg">Bhilai-Durg IT Corridor (STPI)</option>
+                        <option value="Raipur City">Raipur Core Tech District</option>
+                        <option value="Bilaspur & Others">Bilaspur & Regional Centers</option>
+                    </select>
+                </div>
+
+                <div class="filter-group search-group">
+                    <label for="tableSearchInput"><i class="fa-solid fa-magnifying-glass"></i> Search:</label>
+                    <input type="text" id="tableSearchInput" class="filter-control" placeholder="Search milestones, initiatives...">
+                </div>
+
+                <button id="resetFiltersBtn" class="btn btn-outline" title="Reset Filters">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+            </div>
+        </header>
+
+        <!-- KPI Metrics Grid -->
+        <section class="kpi-grid">
+            <div class="kpi-card card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Cumulative IT Investment</span>
+                    <div class="kpi-icon icon-cyan"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                </div>
+                <div class="kpi-value" id="kpiTotalInvestment">₹14,850 Cr</div>
+                <div class="kpi-footer">
+                    <span class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +18.4% CAGR</span>
+                    <span class="kpi-subtext">State & Private Capital (2010-23)</span>
+                </div>
+            </div>
+
+            <div class="kpi-card card">
+                <div class="kpi-header">
+                    <span class="kpi-title">STPI & Software Exports</span>
+                    <div class="kpi-icon icon-purple"><i class="fa-solid fa-globe"></i></div>
+                </div>
+                <div class="kpi-value" id="kpiExports">₹81.3 Cr</div>
+                <div class="kpi-footer">
+                    <span class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Peak FY23 Annual</span>
+                    <span class="kpi-subtext">STPI Bhilai registered units</span>
+                </div>
+            </div>
+
+            <div class="kpi-card card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Tech Jobs Created</span>
+                    <div class="kpi-icon icon-green"><i class="fa-solid fa-users"></i></div>
+                </div>
+                <div class="kpi-value" id="kpiEmployment">42,500+</div>
+                <div class="kpi-footer">
+                    <span class="kpi-trend neutral"><i class="fa-solid fa-user-check"></i> 14k Direct / 28.5k Ind.</span>
+                    <span class="kpi-subtext">High-skilled tech workforce</span>
+                </div>
+            </div>
+
+            <div class="kpi-card card">
+                <div class="kpi-header">
+                    <span class="kpi-title">Anchor Infrastructure</span>
+                    <div class="kpi-icon icon-orange"><i class="fa-solid fa-building-user"></i></div>
+                </div>
+                <div class="kpi-value" id="kpiClusters">4 Major Hubs</div>
+                <div class="kpi-footer">
+                    <span class="kpi-trend positive"><i class="fa-solid fa-city"></i> EMC Sector 22 Active</span>
+                    <span class="kpi-subtext">Nava Raipur, Bhilai, Raipur</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Row 1: Investment Trend & Sector Breakdown -->
+            <div class="chart-card card col-span-8">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h3><i class="fa-solid fa-chart-area icon-cyan"></i> Annual IT & Electronics Investment Inflow (2010–2023)</h3>
+                        <p class="card-description">Tracking yearly state budget allocations and private capital commitments (in ₹ Crores)</p>
+                    </div>
+                    <div class="chart-actions">
+                        <span class="badge badge-info" id="chart1Badge">All 14 Years</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="investmentTrendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card card col-span-4">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h3><i class="fa-solid fa-chart-pie icon-purple"></i> Investment Distribution by Sector</h3>
+                        <p class="card-description">Cumulative capital allocation across tech sub-domains</p>
+                    </div>
+                </div>
+                <div class="chart-container flex-center">
+                    <canvas id="sectorDistributionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Row 2: Software Exports & Regional Hub Distribution -->
+            <div class="chart-card card col-span-6">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h3><i class="fa-solid fa-chart-line icon-green"></i> Software & Tech Services Exports Trajectory (STPI Bhilai Anchor)</h3>
+                        <p class="card-description">Growth in IT export revenue from registered software units (₹ Crores)</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="exportsTrendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card card col-span-6">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h3><i class="fa-solid fa-location-crosshairs icon-orange"></i> Geographical Concentration of IT Capital</h3>
+                        <p class="card-description">Share of investments received across key industrial corridors in Chhattisgarh</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="regionalHubChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Timeline Section: Policy Milestones & Infrastructure Evolution -->
+            <div class="timeline-section card col-span-12">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h3><i class="fa-solid fa-timeline icon-cyan"></i> Policy Trajectory & Milestone Evolution (2010–2023)</h3>
+                        <p class="card-description">Key policy shifts, infrastructure inaugurations, and institutional milestones shaping Chhattisgarh's tech ecosystem</p>
+                    </div>
+                </div>
+                <div class="timeline-container" id="timelineContainer">
+                    <!-- Dynamic Timeline Nodes Rendered Here -->
+                </div>
+            </div>
+
+            <!-- Detailed Data Explorer Table -->
+            <div class="table-section card col-span-12">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h3><i class="fa-solid fa-table-list icon-purple"></i> Comprehensive Annual Data Repository & Source Mapping</h3>
+                        <p class="card-description">Detailed breakup of investments, key projects, and verification references</p>
+                    </div>
+                    <div class="table-stats-summary">
+                        Showing <span id="tableRecordCount">14</span> record(s)
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="investmentDataTable">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Primary Focus Sector</th>
+                                <th>Key Initiatives & Milestone Projects</th>
+                                <th>Estimated Inflow (₹ Cr)</th>
+                                <th>Jobs Est.</th>
+                                <th>Primary Regional Hub</th>
+                                <th>Primary Data Source</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                            <!-- Dynamic Table Rows Rendered Here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Citation & Data Provenance Section -->
+            <div class="citation-section card col-span-12">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h3><i class="fa-solid fa-book-bookmark icon-orange"></i> Data Provenance & Authorities Citation Library</h3>
+                        <p class="card-description">All data points presented in this dashboard are cross-referenced from verified government publications and international economic monitoring databases.</p>
+                    </div>
+                </div>
+                <div class="citation-grid">
+                    <div class="citation-card">
+                        <div class="citation-badge">MeitY</div>
+                        <h4>Ministry of Electronics & IT (Govt. of India)</h4>
+                        <p>Annual reports on STPI performance, Electronic Manufacturing Clusters (EMC) sanction orders for Nava Raipur Sector 22, and BharatNet/SWAN digital infrastructure metrics.</p>
+                        <a href="https://meity.gov.in" target="_blank" rel="noopener" class="citation-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> meity.gov.in</a>
+                    </div>
+
+                    <div class="citation-card">
+                        <div class="citation-badge">STPI</div>
+                        <h4>Software Technology Parks of India (Bhilai)</h4>
+                        <p>Statutory reporting on software and IT service exports, incubation unit registrations, and IT ecosystem growth statistics in Chhattisgarh (2002–2023).</p>
+                        <a href="https://stpi.in" target="_blank" rel="noopener" class="citation-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> stpi.in</a>
+                    </div>
+
+                    <div class="citation-card">
+                        <div class="citation-badge">CSIDC</div>
+                        <h4>Chhattisgarh State Industrial Development Corp.</h4>
+                        <p>Industrial Policy frameworks (2014-19, 2019-24, Electronics & IT Policy 2015), land allotment data for EMC, and fixed capital interest subsidy reports.</p>
+                        <a href="https://csidc.in" target="_blank" rel="noopener" class="citation-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> csidc.in</a>
+                    </div>
+
+                    <div class="citation-card">
+                        <div class="citation-badge">IBEF</div>
+                        <h4>India Brand Equity Foundation</h4>
+                        <p>Chhattisgarh State Economic Profile, GSDP service sector growth rates, infrastructure overview reports, and foreign direct investment (FDI) data tracking.</p>
+                        <a href="https://www.ibef.org" target="_blank" rel="noopener" class="citation-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> ibef.org</a>
+                    </div>
+
+                    <div class="citation-card">
+                        <div class="citation-badge">RBI</div>
+                        <h4>Reserve Bank of India (State Finances)</h4>
+                        <p>Handbook of Statistics on the Indian Economy & State Finances: A Study of Budgets (Capital expenditure trends under Scientific & Technical Research / IT heads).</p>
+                        <a href="https://rbi.org.in" target="_blank" rel="noopener" class="citation-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> rbi.org.in</a>
+                    </div>
+
+                    <div class="citation-card">
+                        <div class="citation-badge">NITI Aayog</div>
+                        <h4>Export Preparedness Index & Innovation Index</h4>
+                        <p>State-level benchmarking for tech ecosystem readiness, R&D intensity, human capital indices, and export infrastructure assessments.</p>
+                        <a href="https://niti.gov.in" target="_blank" rel="noopener" class="citation-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> niti.gov.in</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>© 2010–2023 Chhattisgarh IT & Economic Development Data Analytics. Built for academic, governmental, and policy research visualization.</p>
+            <p class="footer-note"><i class="fa-solid fa-shield-halved"></i> All values reflect combined State budgetary outlays, MeitY center grants, and CSIDC verified private capital commitments.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
